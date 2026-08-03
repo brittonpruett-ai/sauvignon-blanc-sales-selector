@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sauvignon Blanc Sales Selector</title>
+  <style>
+    :root{
+      --bg:#f5f1ea;
+      --panel:#ffffff;
+      --text:#24201d;
+      --muted:#6f675f;
+      --burgundy:#5b1f2a;
+      --gold:#b28a45;
+      --border:#ded6cc;
+      --soft:#eee6dc;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:24px;
+    }
+    .hero{
+      background:var(--burgundy);
+      color:#fff;
+      padding:28px;
+      border-radius:18px;
+      margin-bottom:20px;
+    }
+    .hero h1{margin:0 0 8px;font-size:32px}
+    .hero p{margin:0;color:#f1e6e8}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+    }
+    .card{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:18px;
+      margin-bottom:16px;
+    }
+    label{
+      display:block;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+    select, button{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      font-size:16px;
+    }
+    select{
+      border:1px solid var(--border);
+      background:#fff;
+      margin-bottom:14px;
+    }
+    button{
+      border:0;
+      background:var(--burgundy);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+    }
+    button:hover{filter:brightness(.95)}
+    .metric{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px;
+    }
+    .metric small{
+      display:block;
+      color:var(--muted);
+      margin-bottom:5px;
+    }
+    .metric strong{
+      font-size:20px;
+    }
+    .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .callout{
+      border-left:5px solid var(--gold);
+      background:#fffaf1;
+      padding:16px 18px;
+      border-radius:10px;
+      margin-top:16px;
+    }
+    .badge{
+      display:inline-block;
+      background:var(--soft);
+      color:var(--burgundy);
+      border-radius:999px;
+      padding:5px 10px;
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    ul{padding-left:20px}
+    .note{color:var(--muted);font-size:14px}
+    @media (max-width:760px){
+      .grid,.two{grid-template-columns:1fr}
+      .hero h1{font-size:26px}
+      .wrap{padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Sauvignon Blanc Sales Selector</h1>
+      <p>Match the buyer’s menu, guest preference, and commercial objective with the right Sauvignon Blanc style.</p>
+    </section>
+
+    <section class="card">
+      <label for="need">What does the buyer need?</label>
+      <select id="need">
+        <option value="refreshing">A refreshing, high-velocity BTG pour</option>
+        <option value="food">A broader Sauvignon Blanc for richer food</option>
+        <option value="mineral">A restrained, mineral-driven premium option</option>
+        <option value="aromatic">A highly aromatic wine guests recognize immediately</option>
+        <option value="value">A versatile value pour with broad appeal</option>
+      </select>
+
+      <label for="menu">What is prominent on the menu?</label>
+      <select id="menu">
+        <option value="raw">Raw bar, ceviche, salads, vinaigrettes</option>
+        <option value="spicy">Spicy, herbal, Thai or Vietnamese dishes</option>
+        <option value="cream">Cream sauces, roasted poultry, rich seafood</option>
+        <option value="goat">Goat cheese, green vegetables, herbs</option>
+        <option value="mixed">Broad casual menu or mixed cuisine</option>
+      </select>
+
+      <label for="guest">What does the guest usually ask for?</label>
+      <select id="guest">
+        <option value="crisp">“Crisp, dry and refreshing”</option>
+        <option value="tropical">“Fruity, tropical and easy to recognize”</option>
+        <option value="smooth">“Smooth, softer and not too acidic”</option>
+        <option value="serious">“Mineral, complex and less obvious”</option>
+      </select>
+
+      <button id="recommend" type="button">Build the Selling Recommendation</button>
+    </section>
+
+    <section class="grid" aria-live="polite">
+      <div class="metric">
+        <small>Lead style</small>
+        <strong id="style">Cool-climate, high-acid</strong>
+      </div>
+      <div class="metric">
+        <small>Commercial role</small>
+        <strong id="role">High-velocity BTG</strong>
+      </div>
+      <div class="metric">
+        <small>Primary cue</small>
+        <strong id="cue">Freshness + repeat sip</strong>
+      </div>
+    </section>
+
+    <section class="two">
+      <div class="card">
+        <span class="badge">Regions and styles</span>
+        <ul id="regions"></ul>
+      </div>
+      <div class="card">
+        <span class="badge">Rep language</span>
+        <p id="pitch"></p>
+      </div>
+    </section>
+
+    <section class="callout">
+      <strong>Why it matters commercially</strong>
+      <p id="commercial"></p>
+    </section>
+
+    <section class="two" style="margin-top:16px">
+      <div class="card">
+        <span class="badge">Archetype logic</span>
+        <p><strong>Cool climate · stainless steel · high aromatic intensity · high acidity</strong></p>
+        <p>Apply this framework to many Marlborough wines, coastal Chilean Sauvignon Blanc, and selected cool-climate South African examples.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Meiomi logic</span>
+        <p><strong>Riper fruit · rounder palate · softer perceived acidity · broader food utility</strong></p>
+        <p>Apply this framework to warmer-climate California Sauvignon Blanc and some textured, lees-influenced or oak-influenced examples.</p>
+      </div>
+    </section>
+
+    <p class="note">Regional names are starting points, not guarantees. Producer decisions, harvest timing, fermentation vessel, lees contact, oak, and blending can move a wine away from its regional stereotype.</p>
+  </main>
+
+  <script>
+    const recommendations = {
+      refreshing: {
+        style: 'Cool-climate, high-acid',
+        role: 'High-velocity BTG',
+        cue: 'Freshness + repeat sip',
+        regions: ['Marlborough, New Zealand', 'Coastal Chile', 'Cool-climate South Africa', 'Touraine for a subtler version'],
+        pitch: 'This is the crisp, energetic style guests recognize immediately. It gives servers an easy story and keeps the palate refreshed across seafood, salads, and lighter dishes.',
+        commercial: 'Use this where the account needs recognizable varietal character, rapid BTG movement, and low-friction staff training.'
+      },
+      food: {
+        style: 'Textured, riper Sauvignon Blanc',
+        role: 'Food-driven BTG or bottle',
+        cue: 'Weight + versatility',
+        regions: ['California', 'Bordeaux Blanc', 'Barrel- or lees-influenced Sauvignon Blanc', 'Warmer South African sites'],
+        pitch: 'This has enough texture and mid-palate weight to stay present beside richer dishes without losing Sauvignon Blanc freshness.',
+        commercial: 'This can fill the gap between a sharp Sauvignon Blanc and Chardonnay, expanding pairing reach without adding another grape variety.'
+      },
+      mineral: {
+        style: 'Mineral and restrained',
+        role: 'Premium trade-up',
+        cue: 'Terroir + precision',
+        regions: ['Sancerre', 'Pouilly-Fumé', 'Menetou-Salon', 'Select high-elevation or limestone-influenced sites'],
+        pitch: 'This is less about overt tropical fruit and more about line, texture, and mineral tension. It gives the list a serious Sauvignon Blanc step-up.',
+        commercial: 'Use this as the premium anchor. It creates a clear trade-up from an entry BTG Sauvignon Blanc and strengthens the credibility of the white-wine section.'
+      },
+      aromatic: {
+        style: 'Aromatic and fruit-forward',
+        role: 'Guest-recognition driver',
+        cue: 'Immediate varietal identity',
+        regions: ['Marlborough, New Zealand', 'Casablanca or Leyda, Chile', 'Aromatic South African examples'],
+        pitch: 'The grapefruit, passion fruit, and herbal profile gives guests the Sauvignon Blanc signature they already know how to order.',
+        commercial: 'Recognition reduces purchase hesitation. This is particularly valuable in high-volume accounts where guests order by grape rather than producer.'
+      },
+      value: {
+        style: 'Balanced, versatile Sauvignon Blanc',
+        role: 'Margin-protecting house pour',
+        cue: 'Broad appeal + cost control',
+        regions: ['Chile', 'South Africa', 'Touraine', 'Value-focused California'],
+        pitch: 'This delivers enough freshness and varietal character to satisfy Sauvignon Blanc drinkers while giving the account room to protect margin.',
+        commercial: 'Position it where acquisition cost, dependable supply, and broad menu compatibility matter more than a famous appellation.'
+      }
+    };
+
+    function buildRecommendation() {
+      const need = document.getElementById('need').value;
+      const menu = document.getElementById('menu').value;
+      const guest = document.getElementById('guest').value;
+      let data = {...recommendations[need]};
+
+      if (menu === 'cream' || guest === 'smooth') {
+        data = {...recommendations.food};
+      } else if (guest === 'serious') {
+        data = {...recommendations.mineral};
+      } else if (menu === 'spicy' || guest === 'tropical') {
+        data = {...recommendations.aromatic};
+      }
+
+      document.getElementById('style').textContent = data.style;
+      document.getElementById('role').textContent = data.role;
+      document.getElementById('cue').textContent = data.cue;
+      document.getElementById('regions').innerHTML = data.regions.map(x => '<li>' + x + '</li>').join('');
+      document.getElementById('pitch').textContent = data.pitch;
+      document.getElementById('commercial').textContent = data.commercial;
+    }
+
+    document.getElementById('recommend').addEventListener('click', buildRecommendation);
+    document.getElementById('need').addEventListener('change', buildRecommendation);
+    document.getElementById('menu').addEventListener('change', buildRecommendation);
+    document.getElementById('guest').addEventListener('change', buildRecommendation);
+    buildRecommendation();
+  </script>
+</body>
+</html>
